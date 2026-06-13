@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RepHit – Shared Routine</title>
+  <meta name="description" content="Open this workout routine in RepHit and crush your next session!">
+  <!-- Open Graph for rich WhatsApp/social previews -->
+  <meta property="og:title" content="RepHit – Shared Routine">
+  <meta property="og:description" content="Someone shared a workout routine with you on RepHit!">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ritesh-0309.github.io/RepLog/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #3b82f6;
+      --blue-dark: #2563eb;
+      --indigo: #6366f1;
+      --bg: #0a0f1e;
+      --surface: #111827;
+      --border: rgba(255,255,255,0.08);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Animated background orbs */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #3b82f6, transparent);
+      top: -100px; left: -100px;
+      animation: drift1 8s ease-in-out infinite alternate;
+    }
+    body::after {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, #6366f1, transparent);
+      bottom: -80px; right: -80px;
+      animation: drift2 10s ease-in-out infinite alternate;
+    }
+    @keyframes drift1 { to { transform: translate(60px, 60px); } }
+    @keyframes drift2 { to { transform: translate(-40px, -40px); } }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    /* Logo */
+    .logo-ring {
+      width: 88px; height: 88px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 28px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.1),
+                  0 20px 60px rgba(99,102,241,0.4),
+                  0 0 80px rgba(59,130,246,0.3);
+      animation: pulse-logo 3s ease-in-out infinite;
+    }
+    @keyframes pulse-logo {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 20px 60px rgba(99,102,241,0.4), 0 0 80px rgba(59,130,246,0.3); }
+      50% { box-shadow: 0 0 0 1px rgba(255,255,255,0.15), 0 20px 80px rgba(99,102,241,0.6), 0 0 120px rgba(59,130,246,0.4); }
+    }
+    .logo-ring span {
+      font-size: 42px; font-weight: 900; color: #fff; line-height: 1;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(59,130,246,0.15);
+      border: 1px solid rgba(59,130,246,0.3);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 11px; font-weight: 700;
+      color: #93c5fd;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .badge::before { content: '💪'; font-size: 13px; }
+
+    h1 {
+      font-size: clamp(26px, 6vw, 36px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #f8fafc 30%, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    .sub {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 300px;
+      margin: 0 auto 36px;
+    }
+
+    /* Animated loader dots */
+    .dots {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+      animation: bounce 1.4s ease-in-out infinite;
+    }
+    .dot:nth-child(2) { animation-delay: 0.2s; background: var(--indigo); }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+      40% { transform: scale(1.2); opacity: 1; }
+    }
+
+    /* Status message */
+    #status {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      min-height: 20px;
+      transition: color 0.3s;
+    }
+    #status.success { color: #4ade80; }
+    #status.error { color: #f87171; }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      color: #fff;
+      font-size: 16px; font-weight: 800;
+      padding: 16px 32px;
+      border-radius: 16px;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      width: 100%; max-width: 320px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 32px rgba(99,102,241,0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-primary:active { transform: scale(0.97); box-shadow: 0 4px 16px rgba(99,102,241,0.3); }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+      font-size: 14px; font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      width: 100%; max-width: 320px;
+      margin-bottom: 32px;
+      transition: background 0.2s, border-color 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-secondary:active { background: rgba(255,255,255,0.08); }
+
+    /* Footer */
+    .lock-row {
+      font-size: 12px; color: #334155;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    /* Success state */
+    .success-icon {
+      display: none;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(74,222,128,0.15);
+      border: 2px solid rgba(74,222,128,0.4);
+      align-items: center; justify-content: center;
+      font-size: 26px;
+      margin: 0 auto 20px;
+      animation: pop-in 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes pop-in { from { transform: scale(0.5); opacity: 0; } }
+
+    /* Store badges */
+    .store-row {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .store-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 13px; font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .store-badge:active { background: rgba(255,255,255,0.1); }
+    .store-badge .icon { font-size: 20px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo-ring"><span>R</span></div>
+
+  <div class="badge">Shared Routine</div>
+
+  <h1>Open in RepHit</h1>
+  <p class="sub">You've been invited to view a workout routine. Opening the app…</p>
+
+  <div class="dots">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <p id="status">Launching RepHit…</p>
+
+  <!-- Open in app button (shown after 2s if app didn't open) -->
+  <a id="openAppBtn" href="#" class="btn-primary" style="display:none" onclick="tryOpenApp(); return false;">
+    🏋️ Open in RepHit App
+  </a>
+
+  <div class="store-row" id="storeRow" style="display:none">
+    <a href="https://play.google.com/store/apps/details?id=com.ritesh.rephit" class="store-badge" target="_blank">
+      <span class="icon">▶</span> Google Play
+    </a>
+    <a href="https://apps.apple.com/app/rephit/id123456789" class="store-badge" target="_blank">
+      <span class="icon"></span> App Store
+    </a>
+  </div>
+
+  <div class="lock-row">🔒 RepHit · Your Premium Fitness Companion</div>
+</div>
+
+<script>
+  (function() {
+    // Read routine ID from URL params
+    var params = new URLSearchParams(window.location.search);
+    var routineId = params.get('routine');
+
+    if (!routineId) {
+      document.querySelector('h1').textContent = 'Invalid Link';
+      document.querySelector('.sub').textContent = 'This share link is missing the routine ID.';
+      document.querySelector('.dots').style.display = 'none';
+      document.getElementById('status').textContent = 'Please ask the person to share again.';
+      return;
+    }
+
+    var appScheme = 'rephit://routine/' + routineId;
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    var isAndroid = /Android/.test(navigator.userAgent);
+    var playStore = 'https://play.google.com/store/apps/details?id=com.ritesh.rephit';
+    var appStore = 'https://apps.apple.com/app/rephit/id123456789';
+    var storeLink = isIOS ? appStore : playStore;
+
+    function tryOpenApp() {
+      document.getElementById('status').textContent = 'Opening RepHit…';
+
+      // Track if app opened by checking if page goes hidden
+      var appOpened = false;
+      var visibilityHandler = function() {
+        if (document.hidden) appOpened = true;
+      };
+      document.addEventListener('visibilitychange', visibilityHandler);
+
+      // Try opening app
+      window.location.href = appScheme;
+
+      // After timeout, if app didn't open, show store buttons
+      setTimeout(function() {
+        document.removeEventListener('visibilitychange', visibilityHandler);
+        if (!appOpened) {
+          showFallback();
+        }
+      }, 2500);
+    }
+
+    function showFallback() {
+      document.querySelector('.dots').style.display = 'none';
+      document.getElementById('status').textContent = 'Looks like RepHit isn\'t installed yet.';
+      document.getElementById('status').className = 'error';
+      document.getElementById('openAppBtn').style.display = 'none';
+      document.getElementById('storeRow').style.display = 'flex';
+    }
+
+    // Auto-trigger on load
+    tryOpenApp();
+
+    // Show "Open in App" button after 1.5s in case auto-trigger was blocked
+    setTimeout(function() {
+      var btn = document.getElementById('openAppBtn');
+      if (btn.style.display === 'none') {
+        btn.href = appScheme;
+        btn.style.display = 'inline-flex';
+      }
+    }, 1500);
+  })();
+</script>
+</body>
+</html>
